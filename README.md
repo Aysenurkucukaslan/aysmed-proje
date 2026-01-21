@@ -1,25 +1,34 @@
-# AYSMED Hastane Yönetim Sistemi
+# AYSMED MEDİCAL CENTER - Web Projesi
 
-Modern hastane web sitesi - Node.js, Express, SQLite ve EJS ile geliştirilmiştir.
+Bu proje, Hastane Yönetim Sistemi için geliştirilmiş bir web uygulamasıdır. Ödev kriterlerine uygun olarak Node.js, Express ve SQLite teknolojileri kullanılmıştır.
 
-## Özellikler
-- Kullanıcı Kayıt/Giriş Sistemi
-- Hastane, Doktor ve Tıbbi Birim Listeleme
-- Component Tabanlı Mimari (EJS Partials)
-- SQLite Veritabanı
-- Responsive Tasarım
+## Proje Özellikleri 
+1. **Sayfa Sayısı:** 8+ dinamik sayfa.
+2. **Teknolojiler:** Node.js, Express, EJS, SQLite3.
+3. **Component Yapısı:** Header ve Footer bölümleri olarak ayrılmış ve tüm sayfalarda ortak kullanılmıştır.
+4. **CRUD İşlemleri:**
+   - **Create:** Kayıt Ol sayfası ile yeni kullanıcı ekleme.
+   - **Read:** Giriş Yapma ve Profil bilgilerini görüntüleme.
+   - **Update:** Profil sayfasından isim ve şifre güncelleme.
+   - **Delete:** Profil sayfasından hesabı tamamen silme.
 
-## Kurulum
+## Kurulum ve Çalıştırma
+Sistemi çalıştırmak için aşağıdaki komutları kullanabilirsiniz:
+
 ```bash
+# Bağımlılıkları kur
 npm install
-npm start
+
+# Sunucuyu başlat
+node server.js
 ```
 
-Tarayıcınızda `http://localhost:3000` adresine gidin.
+Sunucu başladıktan sonra tarayıcıdan `http://localhost:3000` adresine giderek sistemi görebilirsiniz.
 
-## Teknolojiler
-- Node.js
-- Express
-- EJS
-- SQLite3
-- Bootstrap & FontAwesome
+## Veritabanı Kontrolü
+Veritabanındaki kayıtları terminal üzerinden görmek için:
+```bash
+node view-db.js
+```
+
+Ayrıca `aysmed.db` dosyası **DB Browser for SQLite** programı ile de açılabilir.

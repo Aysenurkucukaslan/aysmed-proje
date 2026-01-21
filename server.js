@@ -6,13 +6,14 @@ const path = require('path');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+const HOST = '0.0.0.0'; // Koyeb gibi platformlar için dış dünyaya açık olmalı
 
-// Middleware
+// Middleware(Ara Katmanlar)
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, 'public')));
 app.set('view engine', 'ejs');
 
-// Session Setup
+// Session Setup(Oturum Yapılandırması)
 app.use(session({
     secret: 'aysmed-secret-key',
     resave: false,
@@ -90,6 +91,7 @@ app.get('/giris', (req, res) => {
 app.post('/giris', (req, res) => {
     const { email, password } = req.body;
     db.get('SELECT * FROM users WHERE email = ? AND password = ?', [email, password], (err, row) => {
+        // HATA KONTROLÜ:Veritabanı hataları için
         if (err) {
             return res.render('giris', { user: null, error: 'Bir hata oluştu.' });
         }
@@ -109,13 +111,55 @@ app.get('/kayit', (req, res) => {
 app.post('/kayit', (req, res) => {
     const { username, email, password } = req.body;
     db.run('INSERT INTO users (username, email, password) VALUES (?, ?, ?)', [username, email, password], (err) => {
+        // HATA KONTROLÜ: Kayıt sırasında hata oluşan hatalar için
         if (err) {
             if (err.message.includes('UNIQUE')) {
                 return res.render('kayit', { user: null, error: 'Bu e-posta adresi zaten kayıtlı.', success: null });
             }
+            console.error('Kayıt Hatası:', err.message);
             return res.render('kayit', { user: null, error: 'Bir hata oluştu.', success: null });
         }
         res.render('kayit', { user: null, error: null, success: 'Başarıyla kayıt oldunuz. Giriş yapabilirsiniz.' });
+    });
+});
+
+// --- CRUD İŞLEMİ (Update/Delete) ---
+
+// Profil Sayfası (Read)
+app.get('/profil', (req, res) => {
+    // GÜVENLİK HATA KONTROLÜ:
+    if (!req.session.user) return res.redirect('/giris');
+    res.render('profil', { user: req.session.user, error: null, success: null });
+});
+
+// Profil Güncelleme (Update)
+app.post('/profil-guncelle', (req, res) => {
+    if (!req.session.user) return res.redirect('/giris');
+    const { username, password } = req.body;
+    const userId = req.session.user.id;
+
+    db.run('UPDATE users SET username = ?, password = ? WHERE id = ?', [username, password, userId], (err) => {
+        if (err) {
+            return res.render('profil', { user: req.session.user, error: 'Güncelleme sırasında bir hata oluştu.', success: null });
+        }
+        // Session'ı güncelle
+        req.session.user.username = username;
+        req.session.user.password = password;
+        res.render('profil', { user: req.session.user, error: null, success: 'Profiliniz başarıyla güncellendi.' });
+    });
+});
+
+// Hesap Silme (Delete)
+app.post('/hesap-sil', (req, res) => {
+    if (!req.session.user) return res.redirect('/giris');
+    const userId = req.session.user.id;
+
+    db.run('DELETE FROM users WHERE id = ?', [userId], (err) => {
+        if (err) {
+            return res.render('profil', { user: req.session.user, error: 'Hesap silinirken bir hata oluştu.', success: null });
+        }
+        req.session.destroy();
+        res.redirect('/');
     });
 });
 
@@ -124,7 +168,7 @@ app.get('/cikis', (req, res) => {
     res.redirect('/');
 });
 
-// Server Başlat
-app.listen(PORT, () => {
-    console.log(`Sunucu http://localhost:${PORT} adresinde çalışıyor...`);
+// Server Başlatmak için
+app.listen(PORT, '0.0.0.0', () => {
+    console.log(`Sunucu http://0.0.0.0:${PORT} adresinde çalışıyor...`);
 });

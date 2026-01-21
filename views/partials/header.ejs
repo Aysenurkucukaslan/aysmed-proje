@@ -45,13 +45,16 @@
 
             <div class="action-buttons">
                 <% if (user) { %>
-                    <span style="color:white; margin-right:10px;">Hoşgeldin, <%= user.username %></span>
+                    <a href="/profil" style="text-decoration:none; color:white; margin-right:10px;">
+                        <i class="fas fa-user-circle"></i>
+                        <%= user.username %>
+                    </a>
                     <a href="/cikis"><button>Çıkış Yap</button></a>
                     <% } else { %>
                         <a href="/giris"><button>Giriş Yap</button></a>
                         <a href="/kayit"><button>Kayıt Ol</button></a>
                         <% } %>
-                            <button>E-Randevu</button>
+                            <a href="/doktorlarimiz"><button>E-Randevu</button></a>
             </div>
         </div>
     </div>

@@ -125,7 +125,7 @@ body {
     align-items: center;
 }
 
-/* LOGO GENEL */
+/* GENEL LOGO*/
 .logo {
     display: flex;
     align-items: center;
@@ -245,7 +245,7 @@ body {
     color: #042360;
 }
 
-/* ... Diğer stiller ... */
+/*Diğer stiller */
 
 @keyframes slideIn {
     from {
@@ -598,12 +598,10 @@ body {
     opacity: 1;
     visibility: visible;
     top: 130%;
-    /* Baloncuk Son Konum */
 }
 
 .menu a.contact-link:hover::before {
     top: 105%;
-    /* Ok İşareti Son Konum */
 }
 
 

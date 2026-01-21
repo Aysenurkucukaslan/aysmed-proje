@@ -1,21 +1,16 @@
 {
-  "name": "kopya",
+  "name": "aysmed-medical-center",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "AYSMED Hastanesi Web Projesi",
+  "main": "server.js",
   "scripts": {
-    "start": "node server.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server.js"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
   "dependencies": {
-    "body-parser": "^2.2.2",
-    "ejs": "^4.0.1",
-    "express": "^5.2.1",
-    "express-session": "^1.18.2",
+    "body-parser": "^1.20.3",
+    "ejs": "^3.1.10",
+    "express": "^4.21.1",
+    "express-session": "^1.18.1",
     "sqlite3": "^5.1.7"
   }
 }
