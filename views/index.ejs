@@ -1,0 +1,128 @@
+<%- include('partials/header', { page: 'index' }) %>
+
+    <section class="hero">
+        <img src="/img/aysmed-banner.png" alt="AYSMED Hastanesi">
+
+        <div class="hero-text">
+            <h1>AYSMED İSTANBUL<br>HİZMETİNİZDE!</h1>
+            <p><strong>İstanbul'da Yeni Bir Sağlık Dönemi Başladı<br>Detaylı Bilgi İçin:</strong></p>
+            <a href="#hakkimizda" class="hero-btn">Hakkımızda</a>
+        </div>
+    </section>
+
+    <!-- HIZLI ERİŞİM KUTUCUKLARI -->
+    <section class="quick-access">
+        <div class="container container-quick">
+            <a href="/doktorlarimiz" style="text-decoration:none">
+                <div class="quick-box q-randevu">
+                    <span class="q-icon"><i class="fas fa-calendar-check"></i></span>
+                    <h3>Online Randevu</h3>
+                    <p>Hızlıca randevunuzu alın</p>
+                </div>
+            </a>
+            <a href="/doktorlarimiz" style="text-decoration:none">
+                <div class="quick-box q-doktor">
+                    <span class="q-icon"><i class="fas fa-user-md"></i></span>
+                    <h3>Doktorlarımız</h3>
+                    <p>Uzman kadromuzu inceleyin</p>
+                </div>
+            </a>
+            <a href="/tibbibirimler" style="text-decoration:none">
+                <div class="quick-box q-birim">
+                    <span class="q-icon"><i class="fas fa-stethoscope"></i></span>
+                    <h3>Tıbbi Birimler</h3>
+                    <p>Bölümlerimiz hakkında bilgi</p>
+                </div>
+            </a>
+            <a href="/hastanelerimiz" style="text-decoration:none">
+                <div class="quick-box q-hastane">
+                    <span class="q-icon"><i class="fas fa-hospital"></i></span>
+                    <h3>Hastanelerimiz</h3>
+                    <p>Size en yakın hastanemiz</p>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- HAKKIMIZDA BÖLÜMÜ -->
+    <section id="hakkimizda" class="about-section">
+        <div class="container">
+            <h2 class="section-title">HAKKIMIZDA</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>AYSMED MEDICAL CENTER</h3>
+                    <p>AYSMED İstanbul, modern tıbbın tüm imkanlarını kullanarak, hasta odaklı yaklaşımıyla sağlık
+                        hizmetlerinde yeni bir dönem başlatıyor. Alanında uzman hekim kadromuz, güler yüzlü personelimiz
+                        ve son teknoloji tıbbi cihazlarımızla, sağlığınız için güvenilir bir adres olmanın gururunu
+                        yaşıyoruz.</p>
+                </div>
+                <div class="vision-mission">
+                    <div class="card">
+                        <h4>VİZYONUMUZ</h4>
+                        <p>Ulusal ve uluslararası standartlarda sunduğumuz sağlık hizmetleri ile, tıbbi etik ilkelerden
+                            ödün vermeden, hasta memnuniyetini en üst düzeyde tutan, referans bir sağlık grubu olmak.
+                        </p>
+                    </div>
+                    <div class="card">
+                        <h4>MİSYONUMUZ</h4>
+                        <p>Toplumun her kesimine ulaşılabilir, kaliteli ve güvenilir sağlık hizmeti sunarak, bireylerin
+                            yaşam kalitesini artırmak ve sağlıklı nesillerin yetişmesine katkıda bulunmak.</p>
+                    </div>
+                </div>
+
+                <!-- ÖZELLİKLER LİSTESİ -->
+                <div class="features-grid">
+                    <div class="feature-box">
+                        <span class="check-icon">✔</span>
+                        <span>Alanında Uzman Hekim Kadrosu</span>
+                    </div>
+                    <div class="feature-box">
+                        <span class="check-icon">✔</span>
+                        <span>Son Teknoloji Tıbbi Cihazlar</span>
+                    </div>
+                    <div class="feature-box">
+                        <span class="check-icon">✔</span>
+                        <span>Hasta Odaklı Hizmet Anlayışı</span>
+                    </div>
+                    <div class="feature-box">
+                        <span class="check-icon">✔</span>
+                        <span>7/24 Acil Sağlık Hizmeti</span>
+                    </div>
+                    <div class="feature-box">
+                        <span class="check-icon">✔</span>
+                        <span>Etik ve Güvenilir Sağlık Hizmeti</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- İSTATİSTİKLER BÖLÜMÜ -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-number">10</span>
+                    <span class="stat-text">Hastane Sayısı</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">64</span>
+                    <span class="stat-text">Klinik Birim Sayısı</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">500+</span>
+                    <span class="stat-text">Hekim Sayısı</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">5.000+</span>
+                    <span class="stat-text">Personel Sayısı</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">2.5 MİLYON</span>
+                    <span class="stat-text">Yıllık Ortalama Hasta Sayısı</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <%- include('partials/footer') %>

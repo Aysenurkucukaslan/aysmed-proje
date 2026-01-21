@@ -1,0 +1,64 @@
+/* TIBBİ BİRİMLER SAYFASI */
+
+.page-header {
+    background: #02215e;
+    color: #fff;
+    padding: 10px 0;
+    text-align: center;
+}
+
+.page-header h1 {
+    font-size: 32px;
+    font-weight: 500;
+    letter-spacing: 2px;
+}
+
+.departments-section {
+    padding: 50px 0;
+    background: #fff;
+    min-height: 600px;
+}
+
+.letter-group {
+    margin-bottom: 40px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 20px;
+}
+
+.letter-group:last-child {
+    border-bottom: none;
+}
+
+.letter-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1fa67a;
+    margin-bottom: 15px;
+    border-left: 4px solid #02215e;
+    padding-left: 10px;
+}
+
+.dept-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.dept-item {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #f5f7fa;
+    color: #333;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 15px;
+    transition: 0.3s;
+    border: 1px solid #e1e4e8;
+}
+
+.dept-item:hover {
+    background: #02215e;
+    color: #fff;
+    border-color: #02215e;
+    transform: translateX(5px);
+}

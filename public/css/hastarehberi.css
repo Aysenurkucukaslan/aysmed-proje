@@ -1,0 +1,75 @@
+/* HASTA REHBERİ SAYFASI */
+
+.page-header {
+    background: #02215e;
+    color: #fff;
+    padding: 10px 0;
+    text-align: center;
+}
+
+.page-header h1 {
+    font-size: 32px;
+    font-weight: 500;
+    letter-spacing: 2px;
+}
+
+.guide-section {
+    padding: 60px 0;
+    background: #fff;
+    min-height: 600px;
+}
+
+.guide-block {
+    margin-bottom: 50px;
+}
+
+.guide-block h2 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #02215e;
+    margin-bottom: 20px;
+    position: relative;
+    padding-left: 15px;
+}
+
+.guide-block h2::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 5px;
+    height: 25px;
+    width: 5px;
+    background: #1fa67a;
+    border-radius: 2px;
+}
+
+.guide-block p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #444;
+    text-align: justify;
+}
+
+.guide-block ul {
+    list-style: none;
+    margin-top: 15px;
+    padding-left: 20px;
+}
+
+.guide-block ul li {
+    font-size: 16px;
+    color: #444;
+    margin-bottom: 10px;
+    position: relative;
+    padding-left: 20px;
+}
+
+.guide-block ul li::before {
+    content: '•';
+    color: #1fa67a;
+    font-weight: bold;
+    font-size: 20px;
+    position: absolute;
+    left: 0;
+    top: -2px;
+}

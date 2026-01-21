@@ -1,0 +1,83 @@
+<%- include('partials/header', { page: 'giris' }) %>
+
+    <style>
+        .auth-container {
+            max-width: 400px;
+            margin: 100px auto;
+            padding: 30px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .auth-container h2 {
+            color: #02215e;
+            margin-bottom: 25px;
+        }
+
+        .auth-form input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .auth-form button {
+            width: 100%;
+            padding: 12px;
+            background: #1fa67a;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .auth-form button:hover {
+            background: #178c66;
+        }
+
+        .error-msg {
+            color: #d32f2f;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .auth-footer {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .auth-footer a {
+            color: #02215e;
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
+
+    <div class="auth-container">
+        <h2>Giriş Yap</h2>
+
+        <% if (error) { %>
+            <div class="error-msg">
+                <%= error %>
+            </div>
+            <% } %>
+
+                <form action="/giris" method="POST" class="auth-form">
+                    <input type="email" name="email" placeholder="E-posta Adresiniz" required>
+                    <input type="password" name="password" placeholder="Şifreniz" required>
+                    <button type="submit">Giriş Yap</button>
+                </form>
+
+                <div class="auth-footer">
+                    Hesabınız yok mu? <a href="/kayit">Kayıt Ol</a>
+                </div>
+    </div>
+
+    <%- include('partials/footer') %>

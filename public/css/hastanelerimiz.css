@@ -1,0 +1,58 @@
+/* HASTANELERİMİZ SAYFASI */
+.page-header {
+    background: #02215e;
+    color: #fff;
+    padding: 10px 0;
+    text-align: center;
+}
+
+.page-header h1 {
+    font-size: 32px;
+    font-weight: 500;
+    letter-spacing: 2px;
+}
+
+.hospitals-section {
+    padding: 60px 0;
+    background: #f5f7fa;
+}
+
+.hospitals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+}
+
+.hospital-card {
+    background: #fff;
+    padding: 30px 20px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    transition: 0.3s;
+    border: 1px solid #e1e4e8;
+    cursor: pointer;
+}
+
+.hospital-card:hover {
+    transform: translateY(-5px);
+    border-color: #1fa67a;
+    box-shadow: 0 10px 25px rgba(31, 166, 122, 0.15);
+}
+
+.h-icon {
+    font-size: 40px;
+    color: #1fa67a;
+    margin-bottom: 20px;
+}
+
+.hospital-card h3 {
+    font-size: 18px;
+    color: #042360;
+    font-weight: 600;
+}
+
+.menu a.active {
+    color: #1fa67a;
+    font-weight: 700;
+}

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>AYSMED Hastanesi</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+
+    <!-- Sayfaya Göre Özel CSS -->
+    <% if (page==='hastanelerimiz' ) { %>
+        <link rel="stylesheet" href="/css/hastanelerimiz.css">
+        <% } else if (page==='tibbibirimler' ) { %>
+            <link rel="stylesheet" href="/css/tibbibirimler.css">
+            <% } else if (page==='doktorlarimiz' ) { %>
+                <link rel="stylesheet" href="/css/doktorlarimiz.css">
+                <% } else if (page==='kurumsal' ) { %>
+                    <link rel="stylesheet" href="/css/kurumsal.css">
+                    <% } else if (page==='hastarehberi' ) { %>
+                        <link rel="stylesheet" href="/css/hastarehberi.css">
+                        <% } %>
+
+                            <link
+                                href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap"
+                                rel="stylesheet">
+                            <link rel="stylesheet"
+                                href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- ÜST İLETİŞİM BAR -->
+    <div class="top-info-bar">
+        <div class="container">
+            <div class="phones">
+                <span>📞 444 3 344</span>
+            </div>
+
+            <div class="search-social">
+                <div class="search-box">
+                    <input type="text" placeholder="Hastane, Doktor, Birim Ara...">
+                    <span class="search-icon">⌕</span>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <% if (user) { %>
+                    <span style="color:white; margin-right:10px;">Hoşgeldin, <%= user.username %></span>
+                    <a href="/cikis"><button>Çıkış Yap</button></a>
+                    <% } else { %>
+                        <a href="/giris"><button>Giriş Yap</button></a>
+                        <a href="/kayit"><button>Kayıt Ol</button></a>
+                        <% } %>
+                            <button>E-Randevu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ANA NAVBAR -->
+    <header class="main-navbar">
+        <div class="container nav-flex">
+
+            <!-- LOGO -->
+            <div class="logo">
+                <span class="a-logo">
+                    <span class="left"></span>
+                    <span class="right"></span>
+                </span>
+                <span class="ysmed-text">YSMED</span>
+            </div>
+
+            <!-- MENU + ICON -->
+            <div class="nav-right">
+                <nav class="menu">
+                    <a href="/" class="<%= page === 'index' ? 'active' : '' %>">Anasayfa</a>
+                    <a href="/hastanelerimiz"
+                        class="<%= page === 'hastanelerimiz' ? 'active' : '' %>">Hastanelerimiz</a>
+                    <a href="/tibbibirimler" class="<%= page === 'tibbibirimler' ? 'active' : '' %>">Tıbbi Birimler</a>
+                    <a href="/doktorlarimiz" class="<%= page === 'doktorlarimiz' ? 'active' : '' %>">Doktorlarımız</a>
+                    <a href="/kurumsal" class="<%= page === 'kurumsal' ? 'active' : '' %>">Kurumsal</a>
+                    <a href="/hastarehberi" class="<%= page === 'hastarehberi' ? 'active' : '' %>">Hasta Rehberi</a>
+                    <a href="#" class="contact-link">İletişim</a>
+                </nav>
+
+                <div class="menu-icon">
+                    <div class="bars">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <span class="menu-text">MENU</span>
+                </div>
+            </div>
+        </div>
+    </header>
